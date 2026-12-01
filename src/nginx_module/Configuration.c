@@ -334,11 +334,11 @@ passenger_create_loc_conf(ngx_conf_t *cf)
     conf->upstream_config.send_lowat = NGX_CONF_UNSET_SIZE;
     conf->upstream_config.buffer_size = NGX_CONF_UNSET_SIZE;
     #if NGINX_VERSION_NUM >= 1007007
-#if NGINX_VERSION_NUM >= 1027000
+        #if NGINX_VERSION_NUM >= 1027000
         conf->upstream_config.limit_rate = NGX_CONF_UNSET_PTR;
-#else
+        #else
         conf->upstream_config.limit_rate = NGX_CONF_UNSET_SIZE;
-#endif
+        #endif
     #endif
 
     conf->upstream_config.busy_buffers_size_conf = NGX_CONF_UNSET_SIZE;
@@ -562,13 +562,13 @@ passenger_merge_loc_conf(ngx_conf_t *cf, void *parent, void *child)
                               16 * 1024);
 
     #if NGINX_VERSION_NUM >= 1007007
-#if NGINX_VERSION_NUM >= 1027000
+        #if NGINX_VERSION_NUM >= 1027000
         ngx_conf_merge_ptr_value(conf->upstream_config.limit_rate,
                                  prev->upstream_config.limit_rate, NULL);
-#else
+        #else
         ngx_conf_merge_size_value(conf->upstream_config.limit_rate,
                                   prev->upstream_config.limit_rate, 0);
-#endif
+        #endif
     #endif
 
 
